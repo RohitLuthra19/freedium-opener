@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Freedium Opener",
+  "version": "1.0",
+  "description": "Open Medium articles via Freedium mirror",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["tabs"]
+}
