@@ -1,28 +1,29 @@
-const FREEDIUM_PREFIX = "https://freedium-mirror.cfd/";
+const DEFAULT_PREFIX = "https://freedium-mirror.cfd/";
 
 function openFreedium(openInNewTab) {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const currentTab = tabs[0];
     const url = currentTab.url;
 
-    if (!url.includes("medium.com")) {
-      alert("This only works on Medium articles");
-      return;
-    }
+    chrome.storage.sync.get(
+      { freediumPrefix: DEFAULT_PREFIX },
+      (result) => {
+        const prefix = result.freediumPrefix;
 
-    // Avoid double prefixing
-    if (url.startsWith(FREEDIUM_PREFIX)) {
-      alert("Already opened via Freedium");
-      return;
-    }
+        if (url.startsWith(prefix)) {
+          alert("Already opened via Freedium");
+          return;
+        }
 
-    const freediumUrl = FREEDIUM_PREFIX + url;
+        const freediumUrl = prefix + url;
 
-    if (openInNewTab) {
-      chrome.tabs.create({ url: freediumUrl });
-    } else {
-      chrome.tabs.update(currentTab.id, { url: freediumUrl });
-    }
+        if (openInNewTab) {
+          chrome.tabs.create({ url: freediumUrl });
+        } else {
+          chrome.tabs.update(currentTab.id, { url: freediumUrl });
+        }
+      }
+    );
   });
 }
 
